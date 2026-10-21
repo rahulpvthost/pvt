@@ -1,38 +1,38 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import Post from "../components/Post";
 import Rightbar from "../components/Rightbar";
-import{api} from '../api';
+import { api } from '../api';
 
 
 function Home({ user, onLogout }) {
   const [image, setImage] = useState(null);
 
   const [posts, setPosts] = useState([]);
- useEffect(() => {
-  api('/posts')
-    .then((data) => {
-      const loaded = data.data.posts.map((p) => ({
-        id: p._id,
-        author: p.author ? p.author.name : "unknown",
-        title: p.title,
-        content: p.content,
-        image: p.image || "",
-        time: new Date(p.createdAt).toLocaleString(),
-        upvotes: p.upvotes.length,
-        downvotes: p.downvotes.length,
-        comments: 0
-      }));
-      setPosts(loaded);
-    })
-    .catch((err) => console.error(err.message));
-}, []);
+  useEffect(() => {
+    api('/posts')
+      .then((data) => {
+        const loaded = data.data.posts.map((p) => ({
+          id: p._id,
+          author: p.author ? p.author.name : "unknown",
+          title: p.title,
+          content: p.content,
+          image: p.image || "",
+          time: new Date(p.createdAt).toLocaleString(),
+          upvotes: p.upvotes.length,
+          downvotes: p.downvotes.length,
+          comments: 0
+        }));
+        setPosts(loaded);
+      })
+      .catch((err) => console.error(err.message));
+  }, []);
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-   async function createPost() {
+  async function createPost() {
 
     if (!title.trim() || !content.trim()) {
       return;
@@ -45,41 +45,41 @@ function Home({ user, onLogout }) {
       formData.append('content', content);
 
       if (image) {
-      formData.append("image", image);
-    }
+        formData.append("image", image);
+      }
 
-      const data = await api('/posts','POST', formData);
+      const data = await api('/posts', 'POST', formData);
       const savedPost = data.data.data;
 
       const newPost = {
 
         id: savedPost._id,
-      author: user,
-      title: savedPost.title,
-      content: savedPost.content,
-      image:savedPost.image ||"",
-      time: "Just now",
-      upvotes: savedPost.upvotes.length,
-      downvotes: savedPost.downvotes.length,
-      comments: 0
-    };
+        author: user,
+        title: savedPost.title,
+        content: savedPost.content,
+        image: savedPost.image || "",
+        time: "Just now",
+        upvotes: savedPost.upvotes.length,
+        downvotes: savedPost.downvotes.length,
+        comments: 0
+      };
 
-     setPosts((prev) => [newPost, ...prev]);
+      setPosts((prev) => [newPost, ...prev]);
 
-    setTitle("");
-    setContent("");
-     setImage(null);
-  }catch (err) {
-    console.error(err.message);
+      setTitle("");
+      setContent("");
+      setImage(null);
+    } catch (err) {
+      console.error(err.message);
+    }
   }
-}
 
- async function upvote(id) {
-     let doc;
-    try{
-     const data = await api(`/posts/${id}/upvote`,'PATCH');
-      doc=data.data.doc;
-    }catch(err){
+  async function upvote(id) {
+    let doc;
+    try {
+      const data = await api(`/posts/${id}/upvote`, 'PATCH');
+      doc = data.data.doc;
+    } catch (err) {
       console.error(err.message);
       return;
     }
@@ -101,10 +101,10 @@ function Home({ user, onLogout }) {
 
   async function downvote(id) {
     let doc;
-    try{
-     const data= await api(`/posts/${id}/downvote`,'PATCH');
-      doc=data.data.doc;
-    }catch(err){
+    try {
+      const data = await api(`/posts/${id}/downvote`, 'PATCH');
+      doc = data.data.doc;
+    } catch (err) {
       console.error(err.message);
       return;
     }
@@ -141,11 +141,11 @@ function Home({ user, onLogout }) {
 
           <div className="create-box">
 
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => setImage(e.target.files[0] || null)}
-              />
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setImage(e.target.files[0] || null)}
+            />
 
             <h2>Create Post</h2>
 
@@ -184,6 +184,7 @@ function Home({ user, onLogout }) {
         <Rightbar posts={posts} />
 
       </div>
+
 
     </div>
   );
