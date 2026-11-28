@@ -20,8 +20,6 @@ function Login({ onLogin, goToSignup }) {
       }
     }
     }
-  
-
   return (
     <div className="auth-page">
       <div className="auth-box">
@@ -45,6 +43,8 @@ function Login({ onLogin, goToSignup }) {
             onChange={(e) => setPassword(e.target.value)}
           />
 
+         
+
           <button type="submit">
             Login
           </button>
@@ -63,5 +63,4 @@ function Login({ onLogin, goToSignup }) {
     </div>
   );
 }
-
 export default Login;

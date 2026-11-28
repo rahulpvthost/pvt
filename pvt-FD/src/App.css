@@ -408,3 +408,38 @@ height: calc(100vh - 70px);
   color:  #090808;
   padding-bottom: 10px;
 }
+
+/* Post action buttons */
+
+.post-buttons button {
+  background: #f1f1f1;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.post-buttons button:hover {
+  background: #dedede;
+}
+
+/* Voting arrows */
+
+.post-buttons .vote {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Save button */
+
+.post-buttons .save {
+  background: white;
+}
+
+/* Comment button */
+
+.post-buttons .comment {
+  background: white;
+}

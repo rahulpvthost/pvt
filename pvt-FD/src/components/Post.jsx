@@ -26,11 +26,11 @@ function Post({ post, onUpvote, onDownvote }) {
       <div className="post-buttons">
 
         <button onClick={() => onUpvote(post.id)}>
-          ⬆️ {post.upvotes}
+          ▲ {post.upvotes}
         </button>
 
         <button onClick={() => onDownvote(post.id)}>
-          ⬇️ {post.downvotes}
+          ▼ {post.downvotes}
         </button>
 
         <button>
