@@ -8,6 +8,11 @@ const postSchema = new mongoose.Schema({
         type:String,
         required:[true,'Please provide content for post']
     },
+    category:{
+        type:String,
+        enum:['Question','Discussion','Projects'],
+        default:'Question'
+    },
     author:{
         type:mongoose.Schema.ObjectId,
         ref:'User',

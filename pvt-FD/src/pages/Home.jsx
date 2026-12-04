@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
+import CreatePost from "../components/CreatePost";
 import Post from "../components/Post";
 import Rightbar from "../components/Rightbar";
 import { api } from '../api';
@@ -8,6 +9,9 @@ import { api } from '../api';
 
 function Home({ user, onLogout }) {
   const [image, setImage] = useState(null);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [hot, setHot] = useState(false);
 
   const [posts, setPosts] = useState([]);
   useEffect(() => {
@@ -22,7 +26,8 @@ function Home({ user, onLogout }) {
           time: new Date(p.createdAt).toLocaleString(),
           upvotes: p.upvotes.length,
           downvotes: p.downvotes.length,
-          comments: 0
+          category: p.category || "Question",
+          comments: p.comments ? p.comments.length : 0
         }));
         setPosts(loaded);
       })
@@ -32,17 +37,16 @@ function Home({ user, onLogout }) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
-  async function createPost() {
-
-    if (!title.trim() || !content.trim()) {
+  async function createPost(category = "Question") {
+    if (!content.trim()) {
       return;
     }
-
-
     try {
+      const postTitle = title.trim() || content.trim().slice(0, 60);
       const formData = new FormData();
-      formData.append('title', title);
+      formData.append('title', postTitle);
       formData.append('content', content);
+      formData.append('category', category);
 
       if (image) {
         formData.append("image", image);
@@ -61,6 +65,7 @@ function Home({ user, onLogout }) {
         time: "Just now",
         upvotes: savedPost.upvotes.length,
         downvotes: savedPost.downvotes.length,
+        category: savedPost.category || category,
         comments: 0
       };
 
@@ -131,6 +136,8 @@ function Home({ user, onLogout }) {
       <Navbar
         user={user}
         onLogout={onLogout}
+        search={search}
+        setSearch={setSearch}
       />
 
       <div className="layout">
@@ -138,37 +145,50 @@ function Home({ user, onLogout }) {
         <Sidebar user={user} />
 
         <main className="feed">
+          <CreatePost
+            title={title}
+            content={content}
+            setTitle={setTitle}
+            setContent={setContent}
+            setImage={setImage}
+            onCreate={createPost}
+          />
 
-          <div className="create-box">
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setImage(e.target.files[0] || null)}
-            />
-
-            <h2>Create Post</h2>
-
-            <input
-              type="text"
-              placeholder="Post title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-
-            <textarea
-              placeholder="What do you want to share?"
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-            />
-
-            <button onClick={createPost}>
-              Create Post
-            </button>
-
+          <div className="feed-toolbar">
+            <div>
+              {["All", "Questions", "Discussions"].map((item) => (
+                <button
+                  key={item}
+                  className={`feed-filter ${filter === item ? "active" : ""}`}
+                  onClick={() => setFilter(item)}
+                >
+                  {item}
+                </button>
+              ))}
+              <button className={`hot-filter ${hot ? "active" : ""}`} onClick={() => setHot((value) => !value)}>
+                <span>♨</span> Hot <b>⌄</b>
+              </button>
+            </div>
+            <button className="sliders" aria-label="Filter">☷</button>
           </div>
 
-          {posts.map((post) => (
+          {posts
+            .filter((post) => {
+              const matchesFilter =
+                filter === "All" ||
+                (filter === "Questions" && post.category === "Question") ||
+                (filter === "Discussions" && post.category === "Discussion");
+              const term = search.trim().toLowerCase();
+              const matchesSearch =
+                !term ||
+                post.title.toLowerCase().includes(term) ||
+                post.content.toLowerCase().includes(term) ||
+                post.author.toLowerCase().includes(term);
+              return matchesFilter && matchesSearch;
+            })
+            .slice()
+            .sort((a, b) => hot ? (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes) : 0)
+            .map((post) => (
 
             <Post
               key={post.id}

@@ -9,7 +9,8 @@ const userSchema = new mongoose.Schema({
         required:[true,'Please tell me your name!']
     },
     photo:{
-        String,
+        type:String,
+        default:''
     },
     email:{
         type:String,

@@ -7,12 +7,13 @@ function Signup({ onSignup, goToLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [error, setError] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
 
     if (password !== passwordConfirm) {
-      console.log("Passwords do not match");
+      setError("Passwords do not match");
       return;
     }
 
@@ -28,7 +29,7 @@ function Signup({ onSignup, goToLogin }) {
       onSignup(data.data.user.name);
 
     } catch (err) {
-      console.log(err.message);
+      setError(err.message);
     }
   }
 
@@ -37,8 +38,9 @@ function Signup({ onSignup, goToLogin }) {
 
       <div className="auth-box">
 
-        <h1 className="log">PVT</h1>
+        <h1 className="log">SolveUp</h1>
         <p>Create your account</p>
+        {error && <p className="auth-error">{error}</p>}
 
         <form onSubmit={handleSubmit}>
 

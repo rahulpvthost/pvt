@@ -16,9 +16,9 @@ router.route('/logout').get(authController.logout);
 router.route('/forgotPassword').post(authController.forgotPassword);
 router.route('/resetPassword/:token').patch(authController.resetPassword);
 
-
 router.use(authController.protect);
 
+router.route('/me').get(authController.getMe);
 router.route('/updateMyPassword').patch(authController.updatePassword);
 router.route('/:id')
 .get(userController.getUser)

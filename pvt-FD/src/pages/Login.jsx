@@ -18,14 +18,17 @@ function Login({ onLogin, goToSignup }) {
       } catch (err) {
         setError(err.message);
       }
+    } else {
+      setError("Please enter your email and password");
     }
-    }
+  }
   return (
     <div className="auth-page">
       <div className="auth-box">
 
-        <h1 className ="log">PVT</h1>
-        <p>Welcome back</p>
+        <h1 className ="log">SolveUp</h1>
+        
+        {error && <p className="auth-error">{error}</p>}
 
         <form onSubmit={handleSubmit}>
 

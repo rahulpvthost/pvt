@@ -28,6 +28,7 @@ exports.createpost = catchAsync(async (req, res, next) => {
  
     title: req.body.title,
     content: req.body.content,
+    category: req.body.category || 'Question',
     author: req.user.id,
     image: image
   });
