@@ -227,7 +227,12 @@ button { cursor: pointer; }
 .post-author em { color: #aaa; font-style: normal; }
 .post-category { color: #333 !important; }
 .post-menu { border: 0; background: transparent; height: 20px; letter-spacing: 1px; }
-.post-main h2 { font-size: 15px; line-height: 19px; margin: 4px 0 3px; }
+.post-main h2 {
+  font-size: 15px;
+  line-height: 19px;
+  margin: 4px 0 3px;
+  color: #222222;
+}
 .post-main > p { color: #686a70; font-size: 11px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .post-actions { display: flex; gap: 6px; margin-top: 9px; }
 .post-actions button {
